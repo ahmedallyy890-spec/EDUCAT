@@ -120,7 +120,10 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
                         f"Dr. {name} who teach them, He is in {edu_level} level, "
                         f"make an educational plan for them and design it and write the plan content only "
                         f"and make a steps the professor should does it to treat with them."
-                        f"There is the data:\n\n{analyzed_data.describe()}")
+                        f"There is the data:\n\n{analyzed_data.describe()}\n"
+                        f"Successed students : {success_students_jun + success_students_sen}\n"
+                        f"Normal students : {normal_students_jun + normal_students_sen}\n"
+                        f"Failed Students : {fail_students_jun + fail_students_sen}")
                 
             try:
                 
