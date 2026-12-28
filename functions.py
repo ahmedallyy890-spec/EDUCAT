@@ -18,8 +18,13 @@ def analyze_prof(number_of_students_jun, number_of_students_sen, success_student
     #----------Fix empty name bug------------
 
                   
-    if (name == "") or (name == "John Doe") or (name == "Jane Doe"):
+    if (name == ""):
 
+        st.error("Please Enter your name")
+    
+
+    elif (name == "John Doe") or (name == "Jane Doe"):
+      
         st.error("Please Enter your name")
 
     
