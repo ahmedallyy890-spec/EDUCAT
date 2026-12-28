@@ -217,7 +217,7 @@ with tab3:
 
         details_level_ques = st.selectbox(label="Enter details level of answer :",options=details_levels)
 
-    user_question = st.text_area(label="Enter the question 📄:", placeholder="ask here...")
+    user_question = st.text_area(label="Enter the question 📄:", placeholder="Ask here...")
 
     
     if st.button("Answer ↳"):
