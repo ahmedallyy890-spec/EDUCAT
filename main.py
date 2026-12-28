@@ -12,45 +12,45 @@ st.set_page_config(
 
 page_sidebar = st.sidebar
 
-identities = ["Student 🧑‍🎓", "Professor 👨‍🏫"]
+identities = ["Student", "Professor"]
 
-edu_levels = ["Beginner 📝", "Junior 📓", "Intermediate 📖", "Senior 📚"]
+edu_levels = ["Beginner", "Junior", "Intermediate", "Senior"]
 
 themes = [
-    "Dark and modern 🌙",
-    "Light and modern ☀️",
-    "Brown and ancient 🏛️",
-    "Dark and ancient 🌚",
-    "Light and ancient 🔆"
+    "Dark and modern",
+    "Light and modern",
+    "Brown and ancient",
+    "Dark and ancient",
+    "Light and ancient"
 ]
 
 diff_levels = [
-    "Easy 😸",
-    "Intermediate 📄", 
-    "Hard 📒"
+    "Easy",
+    "Intermediate", 
+    "Hard "
 ]
 
 details_levels = [
-    "Simple 😽",
-    "Medium 🗞️",
-    "Detailed 🗄️"
+    "Simple",
+    "Medium",
+    "Detailed"
 ]
 
 subjects = [
-    "Mathematics ➗", 
-    "Ethics 🤝", 
-    "Logic & Philosophy 🧠", 
-    "Physics ⚛️", 
-    "Biology 🧬", 
-    "Chemistry 🧪",
-    "Geology 🛘",
-    "Zoology 🐱",
-    "Botany 🌱",
-    "Microbiology 🦠",
-    "Mycology 🍄",
-    "Phycology 🪸",
-    "Linguistics 🆎",
-    "Computer Science 💻"]
+    "Mathematics", 
+    "Ethics", 
+    "Logic & Philosophy", 
+    "Physics", 
+    "Biology", 
+    "Chemistry",
+    "Geology",
+    "Zoology",
+    "Botany",
+    "Microbiology",
+    "Mycology",
+    "Phycology",
+    "Linguistics",
+    "Computer Science"]
 
 with page_sidebar:
 
@@ -83,22 +83,22 @@ with tab1:
         number_of_students_jun = st.number_input(label="Number of junior students👥:", min_value=100, max_value=5000, step=25)
         number_of_students_sen = st.number_input(label="Number of senior students👥:", min_value=100, max_value=5000, step=25)
 
-        success_students_jun = st.number_input(label="Number of students they got more than 80% (Junior) 💯:",
+        success_students_jun = st.number_input(label="Number of students they got more than 80% (Junior) :",
                                         min_value=0, max_value=5000)
 
-        normal_students_jun = st.number_input(label="Number of students they got more than 50% (Junior) 📈:",
+        normal_students_jun = st.number_input(label="Number of students they got more than 50% (Junior) :",
                                         min_value=0, max_value=5000)
 
-        fail_students_jun = st.number_input(label="Number of students they got less than 50% (Junior) 📉:",
+        fail_students_jun = st.number_input(label="Number of students they got less than 50% (Junior) :",
                                         min_value=0, max_value=5000)
 
-        success_students_sen = st.number_input(label="Number of students they got more than 80% (Senior) 💯:",
+        success_students_sen = st.number_input(label="Number of students they got more than 80% (Senior) :",
                                         min_value=0, max_value=5000)
         
-        normal_students_sen = st.number_input(label="Number of students they got more than 50% (Senior) 📈:",
+        normal_students_sen = st.number_input(label="Number of students they got more than 50% (Senior) :",
                                         min_value=0, max_value=5000)
         
-        fail_students_sen = st.number_input(label="Number of students they got less than 50% (Senior) 📉:",
+        fail_students_sen = st.number_input(label="Number of students they got less than 50% (Senior) :",
                                         min_value=0, max_value=5000)
 
         
@@ -118,10 +118,10 @@ with tab1:
 
         st.subheader(f"Hello, {name} ! 🧑‍🎓")
         
-        mark1 = st.number_input(label="Enter your mark in first term (hundred percentage) 💯:", min_value=0, max_value=100)
-        mark2 = st.number_input(label="Enter your mark in second term (hundred percentage) 💯:", min_value=0, max_value=100)
-        sessions_files = st.number_input(label="Enter the number of sessions files 🗃️:", min_value=0)
-        study_files = st.number_input(label="Enter the number of study files 📁:", min_value=0)
+        mark1 = st.number_input(label="Enter your mark in first term (hundred percentage) :", min_value=0, max_value=100)
+        mark2 = st.number_input(label="Enter your mark in second term (hundred percentage) :", min_value=0, max_value=100)
+        sessions_files = st.number_input(label="Enter the number of sessions files :", min_value=0)
+        study_files = st.number_input(label="Enter the number of study files :", min_value=0)
         study_method = st.text_area(label="How do you study ? 📚:")
 
         
@@ -141,13 +141,13 @@ with tab2:
 
     with col1:
 
-        session_topic = st.text_input(label="Enter the main topic 📌:", placeholder="e. g, The force of wind")
-        theme = st.selectbox(label="Enter the main theme of session 💫:", options=themes)
+        session_topic = st.text_input(label="Enter the main topic :", placeholder="e. g, The force of wind")
+        theme = st.selectbox(label="Enter the main theme of session :", options=themes)
 
     with col2:
 
-        diff_level = st.selectbox(label="Enter the difficult of the session ☯️:", options=diff_levels)
-        details_level = st.selectbox(label="Enter details level 🗞️:",options=details_levels)
+        diff_level = st.selectbox(label="Enter the difficult of the session :", options=diff_levels)
+        details_level = st.selectbox(label="Enter details level :",options=details_levels)
 
     session_describe = st.text_area(label="Describe the session content 💭:", placeholder="type here...")
 
@@ -166,14 +166,14 @@ with tab3:
 
     with col1:
 
-        ques_topic = st.text_input(label="Enter the main topic of your question 📍:",
+        ques_topic = st.text_input(label="Enter the main topic of your question :",
                                     placeholder="e. g, The relativity")
 
     with col2:
 
-        details_level_ques = st.selectbox(label="Enter details level of answer 📄:",options=details_levels)
+        details_level_ques = st.selectbox(label="Enter details level of answer :",options=details_levels)
 
-    user_question = st.text_area(label="Enter the question 🤔:", placeholder="ask here...")
+    user_question = st.text_area(label="Enter the question 📄:", placeholder="ask here...")
 
     if st.button("Answer ↳"):
 
