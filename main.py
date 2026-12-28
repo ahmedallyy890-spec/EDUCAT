@@ -106,7 +106,7 @@ with tab1:
 
             analyze_prof(number_of_students_jun, number_of_students_sen, success_students_jun, success_students_sen
                 , normal_students_jun, normal_students_sen, fail_students_jun, fail_students_sen,
-                name, 0, 0, 0, 0, 0)
+                name)
 
             if (fail_students_jun > 0) or (fail_students_sen > 0):
                 answer(number_of_students_jun, number_of_students_sen, success_students_jun, success_students_sen
