@@ -128,8 +128,9 @@ with tab1:
         if st.button("Analyze Data 📊"):
         
             analyze_stud(name, mark1, mark2, sessions_files, study_files, key)
-            answer(0, 0, 0, 0, 0, 0, 0, 0, personal_identity, name, key, subject,
-                mark1, mark2, sessions_files, study_files, edu_level, study_method)
+            answer(number_of_students_jun, number_of_students_sen, success_students_jun, success_students_sen
+                , normal_students_jun, normal_students_sen, fail_students_jun, fail_students_sen,
+                personal_identity, name, key, subject, 0, 0, 0, 0, edu_level, study_method)
 
 
 
