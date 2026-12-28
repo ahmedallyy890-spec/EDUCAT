@@ -1,21 +1,36 @@
+
+
+#----------Main Modules---------
+
+
 import streamlit as st
 from groq import Groq
 import pandas as  pd
+
+
+#-------Analyze professor data function-------
 
 
 def analyze_prof(number_of_students_jun, number_of_students_sen, success_students_jun, success_students_sen
                 , normal_students_jun, normal_students_sen, fail_students_jun, fail_students_sen,
                 name):
 
+    #----------Fix empty name bug------------
 
+                  
     if (name == "") or (name == "John Doe") or (name == "Jane Doe"):
 
         st.error("Please Enter your name")
 
+    
     else:
     
         st.divider()
 
+
+        #-------Main data--------
+
+      
         data = {
         "Number of students": [number_of_students_jun, number_of_students_sen],
         "Students Successed": [success_students_jun, success_students_sen],
@@ -23,18 +38,24 @@ def analyze_prof(number_of_students_jun, number_of_students_sen, success_student
         "Failed Students": [fail_students_jun, fail_students_sen],
         }
 
+      
         analyzed_data = pd.DataFrame(data)
         st.write(analyzed_data.describe())
 
+      
         total1 = success_students_jun + normal_students_jun + fail_students_jun
         total2 = success_students_sen + normal_students_sen + fail_students_sen
         total = total1 + total2
 
+
+        #--------------Fix illogical numbers bug-------------
+        
+      
         if (total1 != number_of_students_jun) and (total2 != number_of_students_sen):
     
             st.warning("There are incorrect values in number of students")
         
-        if total1 != number_of_students_jun:
+        elif total1 != number_of_students_jun:
 
             st.warning("There are incorrect values in number of junior students")
 
@@ -43,9 +64,7 @@ def analyze_prof(number_of_students_jun, number_of_students_sen, success_student
             st.warning("There are incorrect values in number of senior students")
 
 
-
-
-
+#-------Analyze student data function-------
 
 
 def analyze_stud(name, mark1, mark2, sessions_files, study_files, key):
@@ -70,12 +89,9 @@ def analyze_stud(name, mark1, mark2, sessions_files, study_files, key):
 
         analyzed_data = pd.DataFrame(data)
         st.write(analyzed_data.describe())
-    
 
 
-
-
-
+#----------Making an eduactional plan function------------
 
 
 def answer(number_of_students_jun, number_of_students_sen, success_students_jun, success_students_sen
@@ -83,6 +99,9 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
                 personal_identity, name, key, subject, mark1, mark2, sessions_files, study_files, edu_level, study_method):
 
 
+    #-------------Professor case--------------
+
+                  
     if personal_identity == "Professor":
 
         data = {
@@ -140,6 +159,9 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
 
             except Exception as error:
                     st.error(f"Error: {error}")
+
+    #-------------Student case--------------
+                  
 
     elif personal_identity == "Student":
 
@@ -212,7 +234,7 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
                         st.error(f"Error: {error}")
 
 
-
+#---------Explain session function-----------
 
 
 def explain_session(personal_identity, name, key, subject, topic, theme,
@@ -276,9 +298,8 @@ def explain_session(personal_identity, name, key, subject, topic, theme,
         except Exception as error:
                     st.error(f"Error: {error}")
 
-        
 
-
+#---------Cat Assistant function-----------
 
 
 def answer_ques(name, key, subject, edu_level, ques_topic, details_level_ques, user_question):
@@ -335,3 +356,7 @@ def answer_ques(name, key, subject, edu_level, ques_topic, details_level_ques, u
                 
         except Exception as error:
                     st.error(f"Error: {error}")
+
+
+#____________________________________________________________________________________
+
