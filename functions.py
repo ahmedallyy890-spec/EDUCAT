@@ -30,7 +30,7 @@ def analyze_prof(number_of_students_jun, number_of_students_sen, success_student
         total2 = success_students_sen + normal_students_sen + fail_students_sen
         total = total1 + total2
 
-        if (total1 != number_of_students_jun) and (total2 != number_of_students_jun):
+        if (total1 != number_of_students_jun) and (total2 != number_of_students_sen):
     
             st.warning("There are incorrect values in number of students")
         
@@ -118,8 +118,8 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
             system_conditions = (f"This is from educational website EDUCAT 🐈‍⬛."
                         f"There are students got less than 50% in {subject}, "
                         f"Dr. {name} who teach them, He is in {edu_level} level, "
-                        f"Make an educational plan for them and send it in PDF file "
-                        f"And make a steps the professor should does it to treat with them."
+                        f"make an educational plan for them and design it and write the plan content only "
+                        f"and make a steps the professor should does it to treat with them."
                         f"There is the data:\n\n{analyzed_data.describe()}")
                 
             try:
@@ -132,6 +132,8 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
                 
                     st.header("Educational Plan:")
                     st.write(response.choices[0].message.content)
+                    st.download_button(label="Downalod Plan", data=response.choices[0].message.content
+                                      , file_name="Edu_plan.md")
 
             except Exception as error:
                     st.error(f"Error: {error}")
