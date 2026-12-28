@@ -83,7 +83,7 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
                 personal_identity, name, key, subject, mark1, mark2, sessions_files, study_files, edu_level, study_method):
 
 
-    if personal_identity == "Professor 👨‍🏫":
+    if personal_identity == "Professor":
 
         data = {
             "Number of students": [number_of_students_jun, number_of_students_sen],
@@ -141,7 +141,7 @@ def answer(number_of_students_jun, number_of_students_sen, success_students_jun,
             except Exception as error:
                     st.error(f"Error: {error}")
 
-    elif personal_identity == "Student 🧑‍🎓":
+    elif personal_identity == "Student":
 
         data = {
                         "Marks": [mark1, mark2],
