@@ -1,13 +1,24 @@
+
+
+#---------------Main modules------------
+
+
 import streamlit as st
 from groq import Groq
 import pandas as  pd
 from functions import *
 
 
+#------------Tab settings------------
+
+
 st.set_page_config(
     page_icon="🐈‍⬛",
     page_title="EDUCAT"
 )
+
+
+#-----------Main variables-----------
 
 
 page_sidebar = st.sidebar
@@ -52,6 +63,10 @@ subjects = [
     "Linguistics",
     "Computer Science"]
 
+
+#---------The sidebar---------
+
+
 with page_sidebar:
 
     st.title("Your Data")
@@ -73,15 +88,22 @@ tab1, tab2, tab3 = st.tabs([
     "CAT Assistant 🐈‍⬛"
 ])
 
+
+#-----------Statistics tab------------
+
+
 with tab1:
 
+    
+    #-----------Professor case---------------
 
-    if personal_identity == "Professor 👨‍🏫":
+    
+    if personal_identity == "Professor":
 
         st.subheader(f"Hello, Dr. {name} ! 👨‍🏫")
 
-        number_of_students_jun = st.number_input(label="Number of junior students👥:", min_value=100, max_value=5000, step=25)
-        number_of_students_sen = st.number_input(label="Number of senior students👥:", min_value=100, max_value=5000, step=25)
+        number_of_students_jun = st.number_input(label="Number of junior students :", min_value=100, max_value=5000, step=25)
+        number_of_students_sen = st.number_input(label="Number of senior students :", min_value=100, max_value=5000, step=25)
 
         success_students_jun = st.number_input(label="Number of students they got more than 80% (Junior) :",
                                         min_value=0, max_value=5000)
@@ -113,8 +135,11 @@ with tab1:
                 , normal_students_jun, normal_students_sen, fail_students_jun, fail_students_sen,
                 personal_identity, name, key, subject, edu_level, 0, 0, 0, 0, 0)
 
+    
+    #-----------Student case---------------
 
-    elif personal_identity == "Student 🧑‍🎓":
+    
+    elif personal_identity == "Student":
 
         st.subheader(f"Hello, {name} ! 🧑‍🎓")
         
@@ -133,11 +158,17 @@ with tab1:
                 personal_identity, name, key, subject, mark1, mark2, sessions_files, study_files, edu_level, study_method)
 
 
+#----------Explain sessions tab----------
+
 
 with tab2:
 
     st.subheader("Explain your sessions ! 📰")
     col1, col2 = st.columns(2)
+
+
+    #-------column 1-------
+
 
     with col1:
 
@@ -149,13 +180,20 @@ with tab2:
         diff_level = st.selectbox(label="Enter the difficult of the session :", options=diff_levels)
         details_level = st.selectbox(label="Enter details level :",options=details_levels)
 
+
+    #-------column 2-------
+
+    
     session_describe = st.text_area(label="Describe the session content 💭:", placeholder="type here...")
 
+    
     if st.button("Explain session 📰"):
 
         explain_session(personal_identity, name, key, subject, session_topic, theme,
                     diff_level, details_level, session_describe)
 
+
+#-----------Cat Assistant tab---------------
 
 
 with tab3:
@@ -164,17 +202,28 @@ with tab3:
 
     col1, col2 = st.columns(2)
 
+
+    #-------column 1-------
+
+    
     with col1:
 
         ques_topic = st.text_input(label="Enter the main topic of your question :",
                                     placeholder="e. g, The relativity")
+        
 
+    #-------column 2-------
     with col2:
 
         details_level_ques = st.selectbox(label="Enter details level of answer :",options=details_levels)
 
     user_question = st.text_area(label="Enter the question 📄:", placeholder="ask here...")
 
+    
     if st.button("Answer ↳"):
 
         answer_ques(name, key, subject, edu_level, ques_topic, details_level_ques, user_question)
+
+
+#_____________________________________________________________________________________________
+
